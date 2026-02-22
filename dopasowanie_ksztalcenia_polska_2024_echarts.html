@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polska: Dopasowanie kierunku kształcenia do wykonywanej pracy (2024)</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<style>
+:root {
+  --bg: #f6f4f0;
+  --white: #ffffff;
+  --surface: #ffffff;
+  --surface-alt: #faf9f7;
+  --border: #e8e4de;
+  --border-light: #f0ede8;
+  --text: #1e2028;
+  --text-secondary: #555a6e;
+  --text-muted: #8b90a0;
+  --accent: #c73e1d;
+  --accent-light: #fdf0ec;
+  --teal: #0e8a7d;
+  --teal-light: #e8f6f4;
+  --amber: #d48a12;
+  --amber-light: #fdf5e6;
+  --red: #c73e1d;
+  --red-light: #fdf0ec;
+  --blue: #3466b0;
+  --blue-light: #edf2fa;
+  --purple: #7c4dbd;
+  --shadow-sm: 0 1px 3px rgba(30,32,40,0.04), 0 1px 2px rgba(30,32,40,0.03);
+  --shadow-md: 0 4px 16px rgba(30,32,40,0.06), 0 1px 4px rgba(30,32,40,0.04);
+  --shadow-lg: 0 8px 32px rgba(30,32,40,0.08);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Figtree', -apple-system, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+
+/* ============ HEADER ============ */
+.hero {
+  text-align: center;
+  padding: 3.5rem 1rem 2.5rem;
+  position: relative;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--teal-light);
+  color: var(--teal);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.35rem 0.9rem;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+}
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--teal);
+  border-radius: 50%;
+}
+.hero h1 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--text);
+  max-width: 800px;
+  margin: 0 auto 0.6rem;
+}
+.hero .lead {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 400;
+  max-width: 640px;
+  margin: 0 auto 0.4rem;
+}
+.hero .source-note {
+  color: var(--text-muted);
+  font-size: 0.73rem;
+}
+
+/* ============ KPI STRIP ============ */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 2rem 0 2.5rem;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.3rem 1.4rem;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+.kpi::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 100%;
+}
+.kpi:nth-child(1)::before { background: var(--teal); }
+.kpi:nth-child(2)::before { background: var(--amber); }
+.kpi:nth-child(3)::before { background: var(--red); }
+.kpi:nth-child(4)::before { background: var(--blue); }
+.kpi-label {
+  font-size: 0.73rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+}
+.kpi-value {
+  font-family: 'Source Serif 4', serif;
+  font-size: 2.1rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+.kpi:nth-child(1) .kpi-value { color: var(--teal); }
+.kpi:nth-child(2) .kpi-value { color: var(--amber); }
+.kpi:nth-child(3) .kpi-value { color: var(--red); }
+.kpi:nth-child(4) .kpi-value { color: var(--blue); }
+.kpi-context {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+  line-height: 1.35;
+}
+.kpi-context strong {
+  color: var(--text-secondary);
+}
+
+/* ============ CARDS / SECTIONS ============ */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 1.6rem;
+  margin-bottom: 1.5rem;
+}
+.card-header {
+  margin-bottom: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border-light);
+}
+.card-header h2 {
+  font-family: 'Source Serif 4', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.15rem;
+}
+.card-header p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.chart-container {
+  width: 100%;
+  min-height: 420px;
+}
+
+/* Grid layouts */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.grid-2-1 {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+}
+
+/* ============ EU RANKING SPECIAL ============ */
+.ranking-chart-wrap {
+  width: 100%;
+  height: 680px;
+}
+
+/* ============ INSIGHT BOXES ============ */
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.insight-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.2rem 1.3rem;
+  position: relative;
+  overflow: hidden;
+}
+.insight-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.insight-box:nth-child(1)::before { background: linear-gradient(90deg, var(--teal), #2ec4b6); }
+.insight-box:nth-child(2)::before { background: linear-gradient(90deg, var(--amber), #f4a261); }
+.insight-box:nth-child(3)::before { background: linear-gradient(90deg, var(--red), #e76f51); }
+.insight-box:nth-child(4)::before { background: linear-gradient(90deg, var(--blue), #6c8fff); }
+.insight-box:nth-child(5)::before { background: linear-gradient(90deg, var(--purple), #b388ff); }
+.insight-box:nth-child(6)::before { background: linear-gradient(90deg, #4a7c59, #81b29a); }
+.insight-icon {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+.insight-box h4 {
+  font-family: 'Source Serif 4', serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+  color: var(--text);
+}
+.insight-box p {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* ============ METHODOLOGY NOTE ============ */
+.method-note {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.3rem 1.5rem;
+  margin-top: 2rem;
+}
+.method-note h3 {
+  font-family: 'Source Serif 4', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  color: var(--text-secondary);
+}
+.method-note p {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 900px) {
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .grid-2, .grid-3, .grid-2-1 { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .kpi-strip { grid-template-columns: 1fr; }
+  .page-container { padding: 0 1rem 3rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="page-container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">Eurostat · Moduł ad hoc LFS 2024</div>
+    <h1>Dopasowanie kierunku kształcenia do wykonywanej pracy w&nbsp;Polsce</h1>
+    <p class="lead">Analiza dopasowania profilu edukacji do zawodu wśród osób w&nbsp;wieku 15–34 lat z wykształceniem co&nbsp;najmniej średnim</p>
+    <p class="source-note">Dane: estat_lfso_24match06 · Rok referencyjny: 2024 · Populacja: osoby pracujące z wykształceniem ISCED 3-8</p>
+  </div>
+
+  <!-- KPI STRIP -->
+  <div class="kpi-strip">
+    <div class="kpi">
+      <div class="kpi-label">Wysokie dopasowanie</div>
+      <div class="kpi-value">49,0%</div>
+      <div class="kpi-context">UE-27: <strong>56,4%</strong> · Różnica <strong>−7,4 p.p.</strong></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Umiarkowane / niskie</div>
+      <div class="kpi-value">30,1%</div>
+      <div class="kpi-context">UE-27: <strong>23,3%</strong> · Różnica <strong>+6,8 p.p.</strong></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Brak dopasowania</div>
+      <div class="kpi-value">20,8%</div>
+      <div class="kpi-context">UE-27: <strong>20,4%</strong> · Różnica <strong>+0,4 p.p.</strong></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Pozycja w UE</div>
+      <div class="kpi-value">24/29</div>
+      <div class="kpi-context">Wśród 27 państw UE + Norwegia, Macedonia Płn.</div>
+    </div>
+  </div>
+
+  <!-- ========== CHART 1: EU RANKING ========== -->
+  <div class="card">
+    <div class="card-header">
+      <h2>Ranking europejski: stopień dopasowania kształcenia do pracy</h2>
+      <p>Odsetek osób 15–34 lat wg poziomu dopasowania kierunku kształcenia do wykonywanego zawodu. Polska z wynikiem 49,0% „wysokiego dopasowania" plasuje się w dolnej części rankingu.</p>
+    </div>
+    <div class="ranking-chart-wrap" id="chartEuRanking"></div>
+  </div>
+
+  <!-- ========== CHART 2: BY FIELD ========== -->
+  <div class="card">
+    <div class="card-header">
+      <h2>Dopasowanie wg kierunku kształcenia w Polsce</h2>
+      <p>Struktura dopasowania w podziale na 11 dziedzin kształcenia (ISCED-F 2013). Kierunki posortowane od najwyższego do najniższego dopasowania.</p>
+    </div>
+    <div class="chart-container" id="chartField" style="height:460px"></div>
+  </div>
+
+  <!-- ========== CHART 3: FIELD PL vs EU ========== -->
+  <div class="card">
+    <div class="card-header">
+      <h2>Polska vs UE-27: wysokie dopasowanie wg kierunku kształcenia</h2>
+      <p>Porównanie odsetka osób z wysokim/bardzo wysokim dopasowaniem w Polsce i średniej UE-27 w rozbiciu na dziedziny kształcenia.</p>
+    </div>
+    <div class="chart-container" id="chartFieldEu" style="height:440px"></div>
+  </div>
+
+  <!-- ========== CHARTS 4-5: AGE + ISCED LEVEL ========== -->
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <h2>Dopasowanie wg grupy wieku</h2>
+        <p>Wraz z wiekiem rośnie odsetek osób z wysokim dopasowaniem — efekt doświadczenia zawodowego i stabilizacji kariery.</p>
+      </div>
+      <div class="chart-container" id="chartAge" style="height:380px"></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h2>Dopasowanie wg poziomu wykształcenia</h2>
+        <p>Osoby z dyplomem uczelni wyższej (ISCED 5-8) osiągają blisko 69% wysokiego dopasowania — ponad trzykrotnie więcej niż absolwenci szkół ogólnych.</p>
+      </div>
+      <div class="chart-container" id="chartIsced" style="height:380px"></div>
+    </div>
+  </div>
+
+  <!-- ========== CHARTS 6-7: SEX + GENDER GAP ========== -->
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <h2>Dopasowanie wg płci i grupy wieku</h2>
+        <p>Odsetek osób z wysokim/bardzo wysokim dopasowaniem w&nbsp;podziale na kobiety i mężczyzn w czterech grupach wiekowych.</p>
+      </div>
+      <div class="chart-container" id="chartSexAge" style="height:380px"></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h2>Luka płciowa wg kierunku kształcenia</h2>
+        <p>Różnica w odsetku „wysokiego dopasowania" między kobietami a mężczyznami. Wartość dodatnia = przewaga kobiet.</p>
+      </div>
+      <div class="chart-container" id="chartGenderGap" style="height:380px"></div>
+    </div>
+  </div>
+
+  <!-- ========== CHART 8: ISCED LEVEL BY SEX ========== -->
+  <div class="card">
+    <div class="card-header">
+      <h2>Wysokie dopasowanie wg poziomu wykształcenia i płci</h2>
+      <p>Porównanie odsetka osób z wysokim/bardzo wysokim dopasowaniem w podziale na płeć i poziom kształcenia.</p>
+    </div>
+    <div class="chart-container" id="chartIscedSex" style="height:360px"></div>
+  </div>
+
+  <!-- ========== INSIGHTS ========== -->
+  <div class="insights-grid">
+    <div class="insight-box">
+      <div class="insight-icon">🏥</div>
+      <h4>Liderzy: zdrowie i edukacja</h4>
+      <p>Kierunki zdrowotne (78,5%) i pedagogiczne (68,2%) zapewniają najwyższy stopień dopasowania. To zawody z jasno zdefiniowanymi ścieżkami kariery i regulacjami zawodowymi.</p>
+    </div>
+    <div class="insight-box">
+      <div class="insight-icon">📚</div>
+      <h4>Kształcenie ogólne — problem strukturalny</h4>
+      <p>Jedynie 20% absolwentów programów ogólnych (liceum ogólne) pracuje zgodnie z profilem, a 36% nie ma żadnego związku ze stanowiskiem. To sygnał do wzmocnienia orientacji zawodowej.</p>
+    </div>
+    <div class="insight-box">
+      <div class="insight-icon">🇪🇺</div>
+      <h4>Polska poniżej średniej UE</h4>
+      <p>Z wynikiem 49% Polska zajmuje 24. miejsce. Dystans do liderów (Łotwa 76,5%, Litwa 76,1%) wynosi niemal 28 p.p. Nawet wobec średniej UE brakuje 7,4 p.p.</p>
+    </div>
+    <div class="insight-box">
+      <div class="insight-icon">🎓</div>
+      <h4>Wyższe wykształcenie = 2× lepszy wynik</h4>
+      <p>Osoby z dyplomem uczelni (ISCED 5-8) osiągają 68,7% vs. 34,4% dla wykształcenia średniego ogółem. To najsilniejszy czynnik różnicujący dopasowanie w Polsce.</p>
+    </div>
+    <div class="insight-box">
+      <div class="insight-icon">👩‍🏫</div>
+      <h4>Edukacja: największa luka płciowa</h4>
+      <p>Na kierunkach pedagogicznych kobiety osiągają 72% dopasowania vs. 45% mężczyzn — luka 27 p.p. W rolnictwie sytuacja jest odwrotna: mężczyźni lepsi o 21 p.p.</p>
+    </div>
+    <div class="insight-box">
+      <div class="insight-icon">📈</div>
+      <h4>Wiek poprawia dopasowanie</h4>
+      <p>W grupie 15–24 tylko 37% ma wysokie dopasowanie, ale w grupie 25–29 już 53%. Różnica 16 p.p. odzwierciedla stopniowe „wrastanie" w zawód odpowiadający wykształceniu.</p>
+    </div>
+  </div>
+
+  <!-- METHODOLOGY -->
+  <div class="method-note">
+    <h3>Nota metodologiczna</h3>
+    <p>Dane pochodzą z modułu ad hoc Badania Aktywności Ekonomicznej Ludności (LFS) 2024, realizowanego przez Eurostat (tabela lfso_24match06). Dopasowanie (match) mierzy zgodność dziedziny kształcenia (ISCED-F 2013) z wykonywanym zawodem (ISCO-08). Kategorie dopasowania: <strong>bardzo wysokie/wysokie</strong> — silna zgodność kierunku kształcenia z zawodem; <strong>umiarkowane/niskie</strong> — częściowa zgodność; <strong>brak dopasowania</strong> — kierunek kształcenia niezwiązany z wykonywanym zawodem. Populacja: osoby pracujące w wieku 15–34 lat z wykształceniem co najmniej średnim (ISCED 3-8). Flaga „u" w danych Eurostatu oznacza niską wiarygodność — takie obserwacje pominięto w wizualizacjach.</p>
+  </div>
+
+</div>
+
+<script>
+// ===== COMMON PALETTE =====
+const C = {
+  teal: '#0e8a7d',
+  tealLight: '#b2dfdb',
+  amber: '#d48a12',
+  amberLight: '#ffe0b2',
+  red: '#c73e1d',
+  redLight: '#ffccbc',
+  blue: '#3466b0',
+  purple: '#7c4dbd',
+  text: '#1e2028',
+  muted: '#8b90a0',
+  gridLine: 'rgba(0,0,0,0.06)',
+  eu27: '#6c8fff'
+};
+
+const tooltipStyle = {
+  backgroundColor: '#fff',
+  borderColor: '#e8e4de',
+  borderWidth: 1,
+  textStyle: { color: '#1e2028', fontFamily: 'Figtree', fontSize: 12 },
+  extraCssText: 'box-shadow: 0 4px 16px rgba(0,0,0,0.1); border-radius: 8px;'
+};
+
+// ============================
+// CHART 1: EU RANKING
+// ============================
+(function() {
+  const countries = ['Włochy','Słowacja','Dania','Irlandia','Estonia','Polska','Holandia','Macedonia Płn.','Hiszpania','Bułgaria','Szwecja','Rumunia','Czechy','Francja','Cypr','Portugalia','Finlandia','Belgia','Chorwacja','Malta','Norwegia','Węgry','Austria','Luksemburg','Słowenia','Grecja','Niemcy','Litwa','Łotwa'];
+  const high =     [41.6,46.2,47.1,48.0,48.8,49.0,51.4,51.9,52.3,53.1,53.6,54.7,56.2,56.2,56.8,57.7,58.7,59.0,59.4,59.9,60.4,64.2,64.7,65.1,69.6,71.5,75.2,76.1,76.5];
+  const mod =      [38.8,25.6,35.8,26.3,22.5,30.1,25.1,28.9,18.8,26.5,27.2,31.5,22.6,18.7,20.2,18.9,22.4,26.2,24.5,28.4,24.2,8.0,17.3,21.6,20.8,13.8,16.4,14.1,12.7];
+  const no =       [19.6,28.1,17.2,25.7,28.7,20.8,23.5,19.2,28.9,20.4,19.2,13.8,21.2,25.1,23.1,23.4,18.8,14.8,16.1,11.7,15.4,27.8,18.0,13.3,9.6,14.7,8.5,9.8,10.8];
+
+  const barColors = countries.map((c,i) => {
+    if (c === 'Polska') return C.red;
+    if (high[i] >= 56.4) return C.teal;
+    return '#a0b4c8';
+  });
+
+  const chart = echarts.init(document.getElementById('chartEuRanking'));
+  chart.setOption({
+    tooltip: {
+      ...tooltipStyle,
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' },
+      formatter: params => {
+        let s = `<strong>${params[0].name}</strong><br/>`;
+        params.forEach(p => {
+          s += `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${p.color};margin-right:5px"></span>${p.seriesName}: <strong>${p.value}%</strong><br/>`;
+        });
+        return s;
+      }
+    },
+    legend: {
+      bottom: 0, left: 'center',
+      textStyle: { fontFamily: 'Figtree', fontSize: 11, color: C.muted },
+      itemWidth: 12, itemHeight: 8, itemGap: 20
+    },
+    grid: { left: 110, right: 40, top: 15, bottom: 45 },
+    xAxis: {
+      type: 'value', max: 100,
+      axisLabel: { formatter: '{value}%', fontSize: 10, color: C.muted },
+      splitLine: { lineStyle: { color: C.gridLine } },
+      axisLine: { show: false }, axisTick: { show: false }
+    },
+    yAxis: {
+      type: 'category',
+      data: countries,
+      axisLabel: {
+        fontSize: 11, color: C.text,
+        fontWeight: function(value) { return value === 'Polska' ? 700 : 400; },
+        rich: { pl: { fontWeight: 700, color: C.red } }
+      },
+      axisLine: { show: false }, axisTick: { show: false },
+      splitLine: { show: false }
+    },
+    series: [
+      {
+        name: 'Wysokie / b. wysokie',
+        type: 'bar',
+        stack: 'total',
+        data: high.map((v,i) => ({
+          value: v,
+          itemStyle: {
+            color: countries[i] === 'Polska' ? C.red : (v >= 56.4 ? C.teal : '#9ab3c9'),
+            borderRadius: [0,0,0,0]
+          },
+          label: countries[i] === 'Polska' ? {
+            show: true, position: 'inside',
+            formatter: v + '%', fontSize: 10, fontWeight: 700, color: '#fff'
+          } : { show: false }
+        })),
+        itemStyle: { borderRadius: [0,0,0,0] },
+        barWidth: '60%'
+      },
+      {
+        name: 'Umiarkowane / niskie',
+        type: 'bar',
+        stack: 'total',
+        data: mod,
+        itemStyle: { color: C.amberLight },
+        barWidth: '60%'
+      },
+      {
+        name: 'Brak dopasowania',
+        type: 'bar',
+        stack: 'total',
+        data: no,
+        itemStyle: { color: C.redLight, borderRadius: [0,3,3,0] },
+        barWidth: '60%'
+      },
+      {
+        name: 'Średnia UE-27 (56,4%)',
+        type: 'line',
+        data: countries.map(() => 56.4),
+        lineStyle: { color: C.eu27, width: 2, type: 'dashed' },
+        symbol: 'none',
+        z: 10
+      }
+    ]
+  });
+  window.addEventListener('resize', () => chart.resize());
+})();
+
+// ============================
+// CHART 2: BY FIELD (STACKED)
+// ============================
+(function() {
+  const fields = ['Programy ogólne','Usługi','Sztuka i humanistyka','Nauki przyrodnicze','Inżynieria, budow.','Nauki społ., dzienn.','ICT','Rolnictwo, leśn.','Biznes, admin., prawo','Edukacja','Zdrowie i opieka'];
+  const high = [20.0,37.6,48.6,52.9,53.5,57.9,59.5,59.9,60.9,68.2,78.5];
+  const mod =  [44.3,27.9,33.8,28.6,29.1,31.8,27.1,21.4,27.4,21.1,10.5];
+  const no =   [35.7,34.4,17.7,18.5,17.4,10.4,13.5,18.7,11.7,10.7,10.9];
+
+  const chart = echarts.init(document.getElementById('chartField'));
+  chart.setOption({
+    tooltip: {
+      ...tooltipStyle,
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' },
+      formatter: params => {
+        let s = `<strong>${params[0].name}</strong><br/>`;
+        params.forEach(p => {
+          s += `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${p.color};margin-right:5px"></span>${p.seriesName}: <strong>${p.value}%</strong><br/>`;
+        });
+        return s;
+      }
+    },
+    legend: {
+      bottom: 0, left: 'center',
+      textStyle: { fontFamily: 'Figtree', fontSize: 11, color: C.muted },
+      itemWidth: 12, itemHeight: 8, itemGap: 20
+    },
+    grid: { left: 145, right: 40, top: 15, bottom: 40 },
+    xAxis: {
+      type: 'value', max: 100,
+      axisLabel: { formatter: '{value}%', fontSize: 10, color: C.muted },
+      splitLine: { lineStyle: { color: C.gridLine } },
+      axisLine: { show: false }, axisTick: { show: false }
+    },
+    yAxis: {
+      type: 'category', data: fields,
+      axisLabel: { fontSize: 11, color: C.text },
+      axisLine: { show: false }, axisTick: { show: false }
+    },
+    series: [
+      {
+        name: 'Wysokie / b. wysokie', type: 'bar', stack: 'total',
+        data: high, itemStyle: { color: C.teal }, barWidth: '58%',
+        label: { show: true, position: 'inside', formatter: p => p.value >= 15 ? p.value+'%' : '', fontSize: 10, color: '#fff', fontWeight: 600 }
+      },
+      {
+        name: 'Umiarkowane / niskie', type: 'bar', stack: 'total',
+        data: mod, itemStyle: { color: C.amber }, barWidth: '58%',
+        label: { show: true, position: 'inside', formatter: p => p.value >= 15 ? p.value+'%' : '', fontSize: 10, color: '#fff', fontWeight: 600 }
+      },
+      {
+        name: 'Brak dopasowania', type: 'bar', stack: 'total',
+        data: no, itemStyle: { color: C.red, borderRadius: [0,3,3,0] }, barWidth: '58%',
+        label: { show: true, position: 'inside', formatter: p => p.value >= 15 ? p.value+'%' : '', fontSize: 10, color: '#fff', fontWeight: 600 }
+      }
+    ]
+  });
+  window.addEventListener('resize', () => chart.resize());
+})();
+
+// ============================
+// CHART 3: PL vs EU BY FIELD
+// ============================
+(function() {
+  const fields = ['Programy ogólne','Sztuka i hum.','Usługi','Nauki przyr.','Nauki społ.','Inżynieria','Rolnictwo','ICT','Biznes, prawo','Edukacja','Zdrowie'];
+  const pl = [20.0,48.6,37.6,52.9,57.9,53.5,59.9,59.5,60.9,68.2,78.5];
+  const eu = [30.4,46.4,51.0,52.2,55.4,59.4,59.4,66.0,60.0,72.1,76.6];
+  const diff = pl.map((v,i) => +(v - eu[i]).toFixed(1));
+
+  const chart = echarts.init(document.getElementById('chartFieldEu'));
+  chart.setOption({
+    tooltip: {
+      ...tooltipStyle,
+      trigger: 'axis',
+      formatter: params => {
+        let s = `<strong>${params[0].name}</strong><br/>`;
+        params.forEach(p => {
+          const unit = p.seriesName === 'Różnica (p.p.)' ? ' p.p.' : '%';
+          s += `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${p.color};margin-right:5px"></span>${p.seriesName}: <strong>${p.value > 0 && p.seriesName === 'Różnica (p.p.)' ? '+' : ''}${p.value}${unit}</strong><br/>`;
+        });
+        return s;
+      }
+    },
+    legend: {
+      bottom: 0, textStyle: { fontFamily: 'Figtree', fontSize: 11, color: C.muted },
+      itemWidth: 12, itemHeight: 8, itemGap: 20
+    },
+    grid: { left: 110, right: 55, top: 15, bottom: 40 },
+    xAxis: {
+      type: 'value',
+      axisLabel: { formatter: '{value}%', fontSize: 10, color: C.muted },
+      splitLine: { lineStyle: { color: C.gridLine } },
+      axisLine: { show: false }, axisTick: { show: false }
+    },
+    yAxis: {
+      type: 'category', data: fields,
+      axisLabel: { fontSize: 11, color: C.text },
+      axisLine: { show: false }, axisTick: { show: false }
+    },
+    series: [
+      {
+        name: 'Polska', type: 'bar',
+        data: pl.map(v => ({ value: v, itemStyle: { color: C.red } })),
+        barGap: '15%', barWidth: '32%',
+        label: { show: true, position: 'right', formatter: '{c}%', fontSize: 9, color: C.red, fontWeight: 600 }
+      },
+      {
+        name: 'UE-27', type: 'bar',
+        data: eu.map(v => ({ value: v, itemStyle: { color: C.eu27 } })),
+        barWidth: '32%',
+        label: { show: true, position: 'right', formatter: '{c}%', fontSize: 9, color: C.eu27, fontWeight: 600 }
+      }
+    ]
+  });
+  window.addEventListener('resize', () => chart.resize());
+})();
+
+// ============================
+// CHART 4: BY AGE (STACKED)
+// ============================
+(function() {
+  const ages = ['15–24','20–24','25–29','30–34'];
+  const high = [37.2,37.5,53.0,51.5];
+  const mod =  [35.0,35.5,28.2,29.4];
+  const no =   [27.8,27.0,18.7,19.2];
+
+  const chart = echarts.init(document.getElementById('chartAge'));
+  chart.setOption({
+    tooltip: {
+      ...tooltipStyle, trigger: 'axis', axisPointer: { type: 'shadow' },
+      formatter: params => {
+        let s = `<strong>Wiek: ${params[0].name}</strong><br/>`;
+        params.forEach(p => {
+          s += `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${p.color};margin-right:5px"></span>${p.seriesName}: <strong>${p.value}%</strong><br/>`;
+        });
+        return s;
+      }
+    },
+    legend: {
+      bottom: 0, textStyle: { fontFamily: 'Figtree', fontSize: 10, color: C.muted },
+      itemWidth: 10, itemHeight: 8, itemGap: 14
+    },
+    grid: { left: 45, right: 15, top: 15, bottom: 45 },
+    xAxis: {
+      type: 'category', data: ages,
+      axisLabel: { fontSize: 11, color: C.text },
+      axisLine: { lineStyle: { color: C.gridLine } }, axisTick: { show: false }
+    },
+    yAxis: {
+      type: 'value', max: 100,
+      axisLabel: { formatter: '{value}%', fontSize: 10, color: C.muted },
+      splitLine: { lineStyle: { color: C.gridLine } },
+      axisLine: { show: false }, axisTick: { show: false }
+    },
+    series: [
+      {
+        name: 'Wysokie', type: 'bar', stack: 'total', data: high,
+        itemStyle: { color: C.teal }, barWidth: '50%',
+        label: { show: true, position: 'inside', formatter: '{c}%', fontSize: 11, color: '#fff', fontWeight: 600 }
+      },
+      { name: 'Umiark./niskie', type: 'bar', stack: 'total', data: mod, itemStyle: { color: C.amber }, barWidth: '50%',
+        label: { show: true, position: 'inside', formatter: '{c}%', fontSize: 10, color: '#fff', fontWeight: 600 }
+      },
+      { name: 'Brak', type: 'bar', stack: 'total', data: no, itemStyle: { color: C.red, borderRadius: [3,3,0,0] }, barWidth: '50%',
+        label: { show: true, position: 'inside', formatter: '{c}%', fontSize: 10, color: '#fff', fontWeight: 600 }
+      }
+    ]
+  });
+  window.addEventListener('resize', () => chart.resize());
+})();
+
+// ============================
+// CHART 5: BY ISCED LEVEL
+// ============================
+(function() {
+  const levels = ['Średnie ogólne\n(ISCED 34/44)','Średnie ogółem\n(ISCED 3-4)','Średnie zawodowe\n(ISCED 35/45)','Wyższe\n(ISCED 5-8)'];
+  const high = [20.0,34.4,41.4,68.7];
+  const mod =  [44.3,36.4,32.6,21.7];
+  const no =   [35.7,29.2,26.0,9.6];
+
+  const chart = echarts.init(document.getElementById('chartIsced'));
+  chart.setOption({
+    tooltip: {
+      ...tooltipStyle, trigger: 'axis', axisPointer: { type: 'shadow' },
+      formatter: params => {
+        let s = `<strong>${params[0].name.replace('\n',' ')}</strong><br/>`;
+        params.forEach(p => {
+          s += `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${p.color};margin-right:5px"></span>${p.seriesName}: <strong>${p.value}%</strong><br/>`;
+        });
+        return s;
+      }
+    },
+    legend: {
+      bottom: 0, textStyle: { fontFamily: 'Figtree', fontSize: 10, color: C.muted },
+      itemWidth: 10, itemHeight: 8, itemGap: 14
+    },
+    grid: { left: 45, right: 15, top: 15, bottom: 45 },
+    xAxis: {
+      type: 'category', data: levels,
+      axisLabel: { fontSize: 10, color: C.text, interval: 0 },
+      axisLine: { lineStyle: { color: C.gridLine } }, axisTick: { show: false }
+    },
+    yAxis: {
+      type: 'value', max: 100,
+      axisLabel: { formatter: '{value}%', fontSize: 10, color: C.muted },
+      splitLine: { lineStyle: { color: C.gridLine } },
+      axisLine: { show: false }, axisTick: { show: false }
+    },
+    series: [
+      { name: 'Wysokie', type: 'bar', stack: 'total', data: high, itemStyle: { color: C.teal }, barWidth: '50%',
+        label: { show: true, position: 'inside', formatter: '{c}%', fontSize: 11, color: '#fff', fontWeight: 600 }
+      },
+      { name: 'Umiark./niskie', type: 'bar', stack: 'total', data: mod, itemStyle: { color: C.amber }, barWidth: '50%',
+        label: { show: true, position: 'inside', formatter: '{c}%', fontSize: 10, color: '#fff', fontWeight: 600 }
+      },
+      { name: 'Brak', type: 'bar', stack: 'total', data: no, itemStyle: { color: C.red, borderRadius: [3,3,0,0] }, barWidth: '50%',
+        label: { show: true, position: 'inside', formatter: '{c}%', fontSize: 10, color: '#fff', fontWeight: 600 }
+      }
+    ]
+  });
+  window.addEventListener('resize', () => chart.resize());
+})();
+
+// ============================
+// CHART 6: SEX × AGE (grouped)
+// ============================
+(function() {
+  const ages = ['15–24','20–24','25–29','30–34'];
+  const fem = [34.3, 34.9, 53.1, 54.4];
+  const mal = [39.7, 39.8, 53.0, 48.6];
+
+  const chart = echarts.init(document.getElementById('chartSexAge'));
+  chart.setOption({
+    tooltip: {
+      ...tooltipStyle, trigger: 'axis',
+      formatter: params => {
+        let s = `<strong>Wiek: ${params[0].name}</strong><br/>`;
+        params.forEach(p => {
+          s += `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${p.color};margin-right:5px"></span>${p.seriesName}: <strong>${p.value}%</strong><br/>`;
+        });
+        return s;
+      }
+    },
+    legend: {
+      bottom: 0, textStyle: { fontFamily: 'Figtree', fontSize: 11, color: C.muted },
+      itemWidth: 12, itemHeight: 8, itemGap: 20
+    },
+    grid: { left: 45, right: 15, top: 15, bottom: 40 },
+    xAxis: {
+      type: 'category', data: ages,
+      axisLabel: { fontSize: 11, color: C.text },
+      axisLine: { lineStyle: { color: C.gridLine } }, axisTick: { show: false }
+    },
+    yAxis: {
+      type: 'value', min: 20, max: 65,
+      axisLabel: { formatter: '{value}%', fontSize: 10, color: C.muted },
+      splitLine: { lineStyle: { color: C.gridLine } },
+      axisLine: { show: false }, axisTick: { show: false }
+    },
+    series: [
+      {
+        name: 'Kobiety', type: 'line', data: fem,
+        lineStyle: { width: 3, color: C.purple },
+        itemStyle: { color: C.purple },
+        symbol: 'circle', symbolSize: 8,
+        label: { show: true, formatter: '{c}%', fontSize: 10, color: C.purple, fontWeight: 600, position: 'top' }
+      },
+      {
+        name: 'Mężczyźni', type: 'line', data: mal,
+        lineStyle: { width: 3, color: C.blue },
+        itemStyle: { color: C.blue },
+        symbol: 'circle', symbolSize: 8,
+        label: { show: true, formatter: '{c}%', fontSize: 10, color: C.blue, fontWeight: 600, position: 'bottom' }
+      }
+    ]
+  });
+  window.addEventListener('resize', () => chart.resize());
+})();
+
+// ============================
+// CHART 7: GENDER GAP
+// ============================
+(function() {
+  const fields = ['Rolnictwo','Usługi','Programy ogólne','Inżynieria','Nauki przyr.','Zdrowie','ICT','Nauki społ.','Biznes, prawo','Sztuka i hum.','Edukacja'];
+  const gaps =   [-20.8, -5.7, -0.6, 0.1, 0.1, 3.7, 4.7, 4.9, 6.3, 13.7, 27.0];
+
+  const chart = echarts.init(document.getElementById('chartGenderGap'));
+  chart.setOption({
+    tooltip: {
+      ...tooltipStyle, trigger: 'axis', axisPointer: { type: 'shadow' },
+      formatter: params => {
+        const v = params[0].value;
+        const who = v > 0 ? 'Przewaga kobiet' : v < 0 ? 'Przewaga mężczyzn' : 'Brak różnicy';
+        return `<strong>${params[0].name}</strong><br/>${who}: <strong>${v > 0 ? '+' : ''}${v} p.p.</strong>`;
+      }
+    },
+    grid: { left: 105, right: 40, top: 10, bottom: 15 },
+    xAxis: {
+      type: 'value',
+      axisLabel: { formatter: v => (v > 0 ? '+' : '') + v, fontSize: 10, color: C.muted },
+      splitLine: { lineStyle: { color: C.gridLine } },
+      axisLine: { show: false }, axisTick: { show: false }
+    },
+    yAxis: {
+      type: 'category', data: fields,
+      axisLabel: { fontSize: 10.5, color: C.text },
+      axisLine: { show: false }, axisTick: { show: false }
+    },
+    series: [{
+      type: 'bar', data: gaps.map(v => ({
+        value: v,
+        itemStyle: { color: v >= 0 ? C.purple : C.blue, borderRadius: v >= 0 ? [0,3,3,0] : [3,0,0,3] }
+      })),
+      barWidth: '55%',
+      label: {
+        show: true,
+        position: 'outside',
+        formatter: p => (p.value > 0 ? '+' : '') + p.value,
+        fontSize: 10, fontWeight: 600,
+        color: p => p.value >= 0 ? C.purple : C.blue
+      }
+    }],
+    visualMap: { show: false }
+  });
+  window.addEventListener('resize', () => chart.resize());
+})();
+
+// ============================
+// CHART 8: ISCED × SEX
+// ============================
+(function() {
+  const levels = ['Średnie ogólne','Średnie zawodowe','Średnie ogółem','Wyższe (ISCED 5-8)'];
+  const fem = [19.7, 38.5, 30.9, 67.7];
+  const mal = [20.3, 43.0, 36.9, 70.1];
+  const tot = [20.0, 41.4, 34.4, 68.7];
+
+  const chart = echarts.init(document.getElementById('chartIscedSex'));
+  chart.setOption({
+    tooltip: {
+      ...tooltipStyle, trigger: 'axis',
+      formatter: params => {
+        let s = `<strong>${params[0].name}</strong><br/>`;
+        params.forEach(p => {
+          s += `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${p.color};margin-right:5px"></span>${p.seriesName}: <strong>${p.value}%</strong><br/>`;
+        });
+        return s;
+      }
+    },
+    legend: {
+      bottom: 0, textStyle: { fontFamily: 'Figtree', fontSize: 11, color: C.muted },
+      itemWidth: 12, itemHeight: 8, itemGap: 20
+    },
+    grid: { left: 50, right: 20, top: 15, bottom: 42 },
+    xAxis: {
+      type: 'category', data: levels,
+      axisLabel: { fontSize: 11, color: C.text },
+      axisLine: { lineStyle: { color: C.gridLine } }, axisTick: { show: false }
+    },
+    yAxis: {
+      type: 'value', max: 80,
+      axisLabel: { formatter: '{value}%', fontSize: 10, color: C.muted },
+      splitLine: { lineStyle: { color: C.gridLine } },
+      axisLine: { show: false }, axisTick: { show: false }
+    },
+    series: [
+      {
+        name: 'Kobiety', type: 'bar', data: fem, barGap: '10%',
+        itemStyle: { color: C.purple, borderRadius: [4,4,0,0] }, barWidth: '22%',
+        label: { show: true, position: 'top', formatter: '{c}%', fontSize: 9.5, color: C.purple, fontWeight: 600 }
+      },
+      {
+        name: 'Mężczyźni', type: 'bar', data: mal,
+        itemStyle: { color: C.blue, borderRadius: [4,4,0,0] }, barWidth: '22%',
+        label: { show: true, position: 'top', formatter: '{c}%', fontSize: 9.5, color: C.blue, fontWeight: 600 }
+      },
+      {
+        name: 'Ogółem', type: 'bar', data: tot,
+        itemStyle: { color: '#c0c5d0', borderRadius: [4,4,0,0] }, barWidth: '22%',
+        label: { show: true, position: 'top', formatter: '{c}%', fontSize: 9.5, color: C.muted, fontWeight: 600 }
+      }
+    ]
+  });
+  window.addEventListener('resize', () => chart.resize());
+})();
+
+</script>
+</body>
+</html>
